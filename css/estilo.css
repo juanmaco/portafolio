@@ -72,6 +72,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (orientation: portrait) and (max-width: 700px) {
   body:not(.modo-clasico) .giro { display: flex; position: fixed; inset: 0; z-index: 20; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px; background: var(--noche); }
   body:not(.modo-clasico) .consola { display: none; }
+  /* Los casos de estudio son una página vertical: ahí no se pide girar el teléfono */
+  body:has(#caso:not([hidden])) .giro { display: none; }
 }
 .giro h2 { font-size: 28px; letter-spacing: 2px; margin: 36px 0 12px; }
 .giro p { color: #C9CDD6; line-height: 1.6; max-width: 320px; margin: 0 0 48px; }

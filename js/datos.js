@@ -106,9 +106,8 @@ window.DATOS = {
       id: "cinemark", nombre: "CINEMARK", tipo: "PRODUCT", color: "#E01818", oscuro: "#14182B", chip: "#F6C343",
       rol: "Lead Product Designer · 2025–hoy",
       desc: "App de cine para 7+ países: boletas, sillas, confitería, pago y lealtad.",
-      // Caso retirado hasta que se lance la app (está guardado en cinemark_pendiente/, fuera del sitio)
-      proximamente: true, stats: [],
-      aviso: ["El caso de CINEMARK viene en\ncamino: la nueva app todavía\nno se ha lanzado.", "Cuando salga, esta cápsula\nse abrirá. ¡Vuelve pronto!"]
+      stats: ["Filtros 53% más rápidos", "Combos 2× más rápidos", "0% abandono en compra", "Design System +15"],
+      pregunta: "¿Eliges a CINEMARK, el proyecto\nde PRODUCTO?"
     },
     {
       id: "logiloop", nombre: "LOGI LOOP", tipo: "OPS", color: "#F08A3C", oscuro: "#2A1A12", chip: "#2BB3A3",
@@ -178,6 +177,66 @@ window.DATOS = {
           imagenes: [{ src: "chamba/red-rocks.jpg", que: "La página del caso comercial de Red Rocks, que también diseñé.", porque: "Convierte los resultados en un argumento de venta: 1.300+ turnos, 98,7% de cumplimiento y 9.000+ horas trabajadas." }] },
         { tipo: "aprendizajes", fondo: "claro", etiqueta: "06 · APRENDIZAJES", corto: "Aprendizajes", titulo: "Lo que me llevo", texto: "Lo que me dejó este proyecto.",
           tarjetas: [["EQUIVOCARSE ES PARTE DEL PROCESO", "Cada error es una oportunidad de mejora. El primer diseño ofrecía demasiado; escuchar a los usuarios nos llevó a enfocarnos en lo que de verdad necesitaban."], ["DISEÑAR CON EMPATÍA", "Para una comunidad migrante, el idioma, las ilustraciones cercanas y los flujos simples importan tanto como las funciones."], ["DEL DISEÑO AL NEGOCIO ▸", "Los casos comerciales mostraron cómo un buen producto se traduce en turnos cubiertos y clientes que vuelven."]] }
+      ]
+    },
+    cinemark: {
+      etiqueta: "CASO DE ESTUDIO · PRODUCT", titulo: "CINEMARK", subtitulo: "App móvil · Design System",
+      resumen: "Rediseño de la experiencia móvil de Cinemark y construcción de su Design System: de la cartelera a la compra de boletas, confitería, pagos y programa de lealtad.",
+      meta: [["ROL", "Lead Product Designer"], ["EMPRESA", "SunDevs"], ["PERIODO", "2025 – hoy"], ["ALCANCE", "7+ países de Latinoamérica"]],
+      portada: "cinemark/portada.jpg",
+      stats: [["53%", "más rápido filtrar teatros (96,9 s → 44,7 s)"], ["2×", "más rápido configurar un combo (56,2 s → 27,5 s)"], ["0%", "abandono en el flujo de compra rediseñado"], ["+15", "familias de componentes en el Design System"]],
+      resumen30: {
+        items: [["EL PROBLEMA", "Cinemark necesitaba una sola experiencia de compra, rápida y consistente, para más de 7 países, cada uno con su cartelera, sus medios de pago y su programa de lealtad."],
+          ["QUÉ HICE", "Lidero el rediseño de la app y construí su Design System. Cuatro estudios con usuarios en 2026 guiaron cada iteración antes de llegar a desarrollo."],
+          ["EL RESULTADO", "Filtrar teatros 53% más rápido, configurar un combo 2× más rápido y 0% de abandono en el flujo de compra rediseñado."]],
+        rol: "Lead Product Designer en SunDevs · 2025 – hoy · UX/UI, Design System, research y handoff a Flutter"
+      },
+      secciones: [
+        { tipo: "texto", etiqueta: "01 · EL RETO", corto: "El reto", titulo: "Una app de cine para 7 países",
+          texto: "Colombia, Perú, Chile, Argentina, Bolivia, Paraguay y Centroamérica: una misma app para comprar cine, con la cartelera, los medios de pago y el programa de lealtad de cada país.",
+          mas: "El objetivo era una experiencia de compra rápida y consistente en todos los países, soportada por un sistema de diseño escalable con modo claro y oscuro.",
+          lista: { titulo: "ALCANCE DEL REDISEÑO", items: ["Splash y onboarding", "Login y registro por país", "Home y selección de cine", "Detalle de película", "Boletas y selección de sillas", "Confitería y carrito", "Pagos y QR", "Mis compras, lealtad y perfil"] } },
+        { tipo: "decision", fondo: "claro", etiqueta: "02 · DECISIÓN 1", corto: "Design System", titulo: "Un sistema que escala a 7 países",
+          pasos: [["PROBLEMA", "Cada país tenía sus propios niveles de lealtad, medios de pago y contenidos; diseñar pantalla por pantalla no escalaba."],
+            ["INSIGHT", "Entre países cambia el contenido, no la estructura: bastaba con separar las decisiones de marca de las de cada mercado."],
+            ["DECISIÓN", "Un Design System con tokens semánticos para tema claro y oscuro, colores de lealtad por país y más de 15 familias de componentes documentadas para el handoff a Flutter."]],
+          mas: "Tipografía Oswald para títulos de alto impacto y Work Sans para lectura; radios, espaciados y elevación tokenizados; grid de 16 px en móvil y 64 px en desktop.",
+          figuras: [{ src: "cinemark/ds-color.jpg", que: "Los tokens de color: marca, superficies, estados y lealtad.", porque: "Un mismo componente sirve en todos los países y en los dos temas: solo cambia el valor del token.",
+              notas: [{ x: 10.6, y: 37.8, texto: "Un solo rojo de marca como token primario, con su versión de contenedor." },
+                { x: 56, y: 37.8, texto: "Superficies con valor para tema oscuro y claro." },
+                { x: 17, y: 68.3, texto: "Éxito, alerta y error comunes a todos los países." },
+                { x: 69, y: 68.3, texto: "Cada nivel de lealtad tiene el color de su país (Gold, Plus, Fan…)." }] },
+            { src: "cinemark/ds-tipografia.jpg", que: "La escala tipográfica: Oswald para títulos y Work Sans para lectura.", porque: "Dos familias con roles claros mantienen la jerarquía en pantallas muy densas, como la cartelera o el carrito." }] },
+        { tipo: "decision", etiqueta: "03 · DECISIÓN 2", corto: "Research", titulo: "Probar antes de construir",
+          pasos: [["PROBLEMA", "Un rediseño puede verse mejor y aun así romper un flujo de compra que la gente ya conoce."],
+            ["INSIGHT", "En el A/B con 15 usuarios nadie abandonó la compra en ninguna versión, pero el 53,3% no entendió el ícono de cupones ni la leyenda de disponibilidad de sillas."],
+            ["DECISIÓN", "Mantener el flujo del rediseño e iterar solo esos dos componentes: un botón de cupones literal y un nuevo UX writing para la disponibilidad."]],
+          mas: "Después vinieron tres estudios más: el Home (Maze, 13 respuestas: 100% de éxito al cambiar de teatro y buscar película), la pantalla de teatros (A/B con 17 usuarios: el filtro en carrusel fue 53% más rápido que el modal) y la confitería (el flujo por pasos tomó 27,5 s frente a 56,2 s del modal).",
+          figuras: [{ src: "cinemark/estudio-01.jpg", que: "Estudio 01 (marzo 2026): la app actual frente al rediseño, en una prueba A/B presencial.", porque: "Mostró que el rediseño no rompía la compra y señaló exactamente qué iterar.",
+            notas: [{ x: 40.5, y: 41, texto: "0% de abandono en ambas versiones: el rediseño no rompió la compra." },
+              { x: 52, y: 50.7, texto: "40% prefirió el rediseño y 40% los vio iguales; solo 20% prefirió la app actual." },
+              { x: 53, y: 73.8, texto: "Cupones y disponibilidad: solo el 46,7% los entendió. Ahí estaba el trabajo." },
+              { x: 80, y: 80, texto: "La decisión: iterar dos componentes, no el flujo completo." }] }] },
+        { tipo: "decision", fondo: "claro", etiqueta: "04 · DECISIÓN 3", corto: "Compra", titulo: "Comprar sin adivinar",
+          pasos: [["PROBLEMA", "Cupones que no se encontraban, una leyenda de sillas que confundía y combos que tomaban casi un minuto en configurarse."],
+            ["INSIGHT", "Los usuarios buscaban palabras, no íconos: esperaban ver «cupón» escrito tal cual."],
+            ["DECISIÓN", "Un «¿Tienes un cupón?» literal dentro del flujo, la confitería por categorías y pasos, y la disponibilidad de sillas explicada con texto."]],
+          figuras: [{ src: "cinemark/boletas.jpg", que: "Boletas y sillas: del tipo de entrada al ticket con QR.", porque: "Cada paso responde una sola pregunta: qué entrada, qué silla y cómo entro a la sala.",
+              notas: [{ x: 32, y: 50, texto: "El cupón aparece escrito como pregunta, donde se eligen las entradas." },
+                { x: 50, y: 71, texto: "La leyenda de butacas explica cada estado: disponible, ocupada, DBox o acompañante." },
+                { x: 67.7, y: 40.5, texto: "El ticket queda como un QR con código de retiro, listo para entrar." }] },
+            { src: "cinemark/confiteria.jpg", que: "Confitería y pago: menú, carrito, checkout y medio de pago.", porque: "Armar un combo dejó de ser un modal largo: ahora es un flujo por pasos que toma la mitad del tiempo.",
+              notas: [{ x: 23.4, y: 33, texto: "Categorías arriba (combos, palomitas, bebidas) para ir directo a lo que se busca." },
+                { x: 28, y: 29.8, texto: "El tiempo de la reserva siempre visible en la barra." },
+                { x: 40.8, y: 69, texto: "Ofertas de último minuto en el carrito." },
+                { x: 76.5, y: 43.8, texto: "Medios de pago de cada país: tarjetas guardadas, PSE, Nequi o Apple Pay." }] }] },
+        { tipo: "imagenes", etiqueta: "05 · RESULTADO", corto: "Resultado", titulo: "Del hallazgo a la solución", columnas: 1,
+          texto: "Los problemas de marzo se rediseñaron y se volvieron a probar: el cupón se encontró y se redimió sin fricción, y la interfaz textual de disponibilidad ganó con 44% de preferencia. Además, filtrar teatros pasó de 96,9 s a 44,7 s y configurar un combo, de 56,2 s a 27,5 s.",
+          imagenes: [{ src: "cinemark/impacto.jpg", que: "Cada hallazgo de marzo, su rediseño y su validación posterior.", porque: "Cierra el ciclo: no basta con cambiar el diseño, hay que volver a probarlo con usuarios." },
+            { src: "cinemark/home.jpg", que: "Home y detalle de película, como invitado y con sesión.", porque: "En la prueba en Maze, el 100% logró cambiar de teatro y buscar una película." },
+            { src: "cinemark/lealtad.jpg", que: "Lealtad, compras y perfil: puntos, tarjeta virtual en QR y pedidos activos.", porque: "El programa de lealtad de cada país vive en el mismo lugar que las compras, para que el beneficio se vea al usarlo." }] },
+        { tipo: "aprendizajes", fondo: "claro", etiqueta: "06 · APRENDIZAJES", corto: "Aprendizajes", titulo: "Lo que me llevo", texto: "Este proyecto sigue en curso, así que esto es lo que me llevo hasta ahora.",
+          tarjetas: [["PROBAR TEMPRANO", "El trabajo de campo nos permitió detectar errores con antelación, como el botón de cupones o la leyenda de disponibilidad de sillas, e iterar sobre el producto antes de que llegaran a desarrollo."], ["LA INVESTIGACIÓN NECESITA ALIADOS", "Agradezco enormemente a SunDevs y a Cinemark por valorar el trabajo de campo y las pruebas con usuarios. Ese respaldo es lo que hace posible diseñar con evidencia y no con suposiciones."], ["LO QUE SIGUE ▸", "Próximamente realizaremos una prueba de guerrilla con gran parte del rediseño. Quiero seguir investigando y probando para que la app sea un poco mejor cada día."]] }
       ]
     },
     logiloop: {
